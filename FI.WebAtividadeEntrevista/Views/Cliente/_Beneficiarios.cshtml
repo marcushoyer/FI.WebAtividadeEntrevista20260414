@@ -1,0 +1,49 @@
+﻿@* _Beneficiarios.cshtml *@
+
+<div class="modal fade" id="modalBeneficiarios" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Beneficiários</h4>
+            </div>
+
+            <div class="modal-body">
+
+                <input type="hidden" id="IdBeneficiario" />
+
+                <div class="row">
+                    <div class="col-md-4">
+                        <label>CPF:</label>
+                        <input type="text" id="CPFBeneficiario" class="form-control" placeholder="Ex.: 000.000.000-00" />
+                    </div>
+
+                    <div class="col-md-5">
+                        <label>Nome:</label>
+                        <input type="text" id="NomeBeneficiario" class="form-control" placeholder="Ex.: Maria" />
+                    </div>
+
+                    <div class="col-md-3" style="margin-top:25px;">
+                        <button id="btnIncluir" class="btn btn-success">Incluir</button>
+                    </div>
+                </div>
+
+                <hr />
+
+                <table class="table table-bordered" id="gridBeneficiarios">
+                    <thead>
+                        <tr>
+                            <th>CPF</th>
+                            <th>Nome</th>
+                            <th style="width:120px;">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+</div>
