@@ -41,6 +41,8 @@ namespace FI.WebAtividadeEntrevista
             bundles.Add(new ScriptBundle("~/bundles/Beneficiario").Include(
                       "~/Scripts/Beneficiario/FI.Beneficiario.js"));
 
+            bundles.Add(new ScriptBundle("~/bundles/util").Include("~/Scripts/Util/util.js"));
+
             bundles.Add(new StyleBundle("~/Content/css").Include(
                       "~/Content/bootstrap.css",
                       "~/Content/site.css"));

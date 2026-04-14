@@ -123,6 +123,7 @@
     <Compile Include="Controllers\BeneficiarioController.cs" />
     <Compile Include="Controllers\ClienteController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\ValidacaoController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -310,6 +311,9 @@
     <Content Include="Scripts\jtable\themes\metro\red\jtable.min.css" />
     <Content Include="Scripts\jtable\themes\metro\red\loading.gif" />
     <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Scripts\Util\util.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Web.config" />
     <Content Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
@@ -325,7 +329,6 @@
     <Content Include="Views\Home\Contact.cshtml" />
     <Content Include="Views\Home\Index.cshtml" />
     <Content Include="Views\Cliente\Alterar.cshtml" />
-    <Content Include="Views\Cliente\Forms.cshtml" />
     <Content Include="Views\Cliente\Incluir.cshtml" />
     <Content Include="Views\Cliente\Index.cshtml" />
     <Content Include="Scripts\jtable\themes\basic\jtable_basic.less" />
@@ -349,9 +352,11 @@
     <Content Include="Scripts\jtable\themes\metro\purple\jtable.less" />
     <Content Include="Scripts\jtable\themes\metro\red\jtable.less" />
     <Content Include="Views\Cliente\_Beneficiarios.cshtml" />
+    <Content Include="Views\Cliente\Forms.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Content\themes\base\minified\images\" />
+    <Folder Include="Views\Validacao\" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

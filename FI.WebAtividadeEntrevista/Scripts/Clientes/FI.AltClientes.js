@@ -1,4 +1,4 @@
-﻿
+﻿//FI.AltClintes.js
 $(document).ready(function () {
     if (obj) {
         $('#formCadastro #Nome').val(obj.Nome);
@@ -11,7 +11,19 @@ $(document).ready(function () {
         $('#formCadastro #Logradouro').val(obj.Logradouro);
         $('#formCadastro #Telefone').val(obj.Telefone);
         $('#formCadastro #CPF').val(obj.CPF);
+
+        // Formatar logo após o preenchimento do objeto
+        if (typeof formatarCPF === "function") {
+            $('#formCadastro #CPF').val(formatarCPF(obj.CPF));
+        }
     }
+
+    // Adicionar o evento Blur para que, se o usuário alterar, continue formatando
+    $('#formCadastro #CPF').blur(function () {
+        if (typeof formatarCPF === "function") {
+            $(this).val(formatarCPF($(this).val()));
+        }
+    });
 
     $('#formCadastro').submit(function (e) {
         e.preventDefault();

@@ -59,4 +59,8 @@ BEGIN
     WHERE CPF = @CPF
       AND IDCLIENTE = @IDCLIENTE
       AND (@ID IS NULL OR ID <> @ID)
-END
+END;
+go
+
+ALTER TABLE Beneficiarios
+ADD CONSTRAINT UQ_Beneficiario_CPF_Cliente UNIQUE (CPF, IdCliente);

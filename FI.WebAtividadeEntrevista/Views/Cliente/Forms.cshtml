@@ -1,5 +1,5 @@
 ﻿<form id="formCadastro" method="post">
-    <input type="hidden" id="Id" name="Id" value="@Model?.Id" />
+    <input type="hidden" id="Id" name="Id" value="@(Model != null ? Model.Id.ToString() : "0")" />
 
     <div class="row">
         <div class="col-md-6">
@@ -82,15 +82,21 @@
 
     <div class="row">
         <div class="col-lg-12">
-            <div class="pull-left">
+
+            <!--<div class="pull-left">-->
                 @*<button type="button" class="btn btn-sm btn-primary" id="btnBeneficiarios">Beneficiários</button>*@
-                <button type="button" class="btn btn-sm btn-primary" data-toggle="modal" data-target="#modalBeneficiarios">
+                <!--<button type="button" class="btn btn-sm btn-primary" data-toggle="modal" data-target="#modalBeneficiarios">
                     Beneficiários
                 </button>
+            </div>-->
+
+            <div class="pull-left">
+                <button type="button" class="btn btn-sm btn-primary" id="btnBeneficiarios">Beneficiários</button>
             </div>
+
             <div class="pull-right">
                 <button type="submit" class="btn btn-sm btn-success">Salvar</button>
-                @Html.ActionLink("Voltar", "Index", "Cliente", New { }, New { @class = "btn btn-sm btn-danger" })
+                @Html.ActionLink("Voltar", "Index", "Cliente", new { }, new { @class = "btn btn-sm btn-danger" })
             </div>
         </div>
     </div>
@@ -100,30 +106,25 @@
 <div class="modal fade" id="modalBeneficiarios" tabindex="-1">
     <div class="modal-dialog">
         <div class="modal-content">
-
             <div class="modal-header">
                 <h4>Beneficiários</h4>
             </div>
-
             <div class="modal-body">
-
-                <input type="hidden" id="beneficiarioId" />
-
-                <div class="row">
+                <input type="hidden" id="IdBeneficiario" /> <div class="row">
                     <div class="col-md-5">
-                        <input type="text" id="cpfBeneficiario" class="form-control" placeholder="CPF">
+                        <input type="text" id="CPFBeneficiario" class="form-control" placeholder="CPF" maxlength="14">
                     </div>
                     <div class="col-md-5">
-                        <input type="text" id="nomeBeneficiario" class="form-control" placeholder="Nome">
+                        <input type="text" id="NomeBeneficiario" class="form-control" placeholder="Nome" maxlength="50">
                     </div>
                     <div class="col-md-2">
-                        <button id="btnSalvarBeneficiario" class="btn btn-success">Salvar</button>
+                        <button id="btnIncluir" type="button" class="btn btn-success">Incluir</button>
                     </div>
                 </div>
 
                 <hr />
 
-                <table class="table" id="tblBeneficiarios">
+                <table class="table" id="gridBeneficiarios">
                     <thead>
                         <tr>
                             <th>CPF</th>
@@ -133,11 +134,28 @@
                     </thead>
                     <tbody></tbody>
                 </table>
-
             </div>
-
         </div>
     </div>
 </div>
 
+
+
 @Html.Partial("_Beneficiarios")
+
+<script src="/Scripts/jquery-3.4.1.js"></script>
+
+<script src="/Scripts/Beneficiario/FI.Beneficiario.js"></script>
+
+<script>
+    $(document).ready(function () {
+        console.log("Script interno carregado sem section!");
+
+        if (typeof carregarBeneficiarios === 'function') {
+            console.log("Sucesso: carregarBeneficiarios encontrada!");
+        } else {
+            console.error("Erro: O arquivo FI.Beneficiario.js não foi lido.");
+        }
+    });
+</script>
+
